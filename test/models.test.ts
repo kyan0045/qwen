@@ -3,8 +3,10 @@ import {
   QWEN3_8_27B,
   QWEN3_8_FLASH,
   QWEN3_8_FLASH_NEXT,
+  QWEN3_8_MAX_PRIME,
   QWEN3_CODER_480B,
   QWEN3_EMBEDDING_8B,
+  QWEN4_MAX,
   QWQ_32B,
   getModel,
   models,
@@ -229,5 +231,37 @@ describe("recommend", () => {
       expect(list.length).toBeGreaterThan(0);
       expect(list.some((m) => m.capabilities.includes("embed"))).toBe(false);
     }
+  });
+
+  it("includes Qwen4 Max and Qwen3.8 Max Prime with expected mappings", () => {
+    expect(models).toContain(QWEN4_MAX);
+    expect(models).toContain(QWEN3_8_MAX_PRIME);
+
+    expect(QWEN4_MAX.family).toBe("qwen4");
+    expect(QWEN4_MAX.cloudOnly).toBe(true);
+    expect(QWEN4_MAX.contextWindow).toBe(1000000);
+    expect(QWEN4_MAX.maxOutput).toBe(131072);
+    expect(QWEN4_MAX.dashscopeId).toBe("qwen4-max");
+    expect(QWEN4_MAX.openrouterId).toBe("qwen/qwen4-max");
+    expect(resolveModel("qwen4-max")).toBe(QWEN4_MAX);
+    expect(resolveModel("qwen/qwen4-max")).toBe(QWEN4_MAX);
+
+    expect(QWEN3_8_MAX_PRIME.family).toBe("qwen3.8");
+    expect(QWEN3_8_MAX_PRIME.cloudOnly).toBe(true);
+    expect(QWEN3_8_MAX_PRIME.contextWindow).toBe(1000000);
+    expect(QWEN3_8_MAX_PRIME.maxOutput).toBe(131072);
+    expect(QWEN3_8_MAX_PRIME.dashscopeId).toBeUndefined();
+    expect(QWEN3_8_MAX_PRIME.openrouterId).toBe("qwen/qwen3.8-max-prime");
+    expect(resolveModel("qwen3.8-max-prime")).toBe(QWEN3_8_MAX_PRIME);
+    expect(resolveModel("qwen/qwen3.8-max-prime")).toBe(QWEN3_8_MAX_PRIME);
+
+    const defaultPicks = recommendAll({});
+    expect(defaultPicks).not.toContain(QWEN4_MAX);
+    expect(defaultPicks).not.toContain(QWEN3_8_MAX_PRIME);
+
+    const cloudPicks = recommendAll({ includeCloud: true });
+    expect(cloudPicks).toContain(QWEN4_MAX);
+    expect(cloudPicks).toContain(QWEN3_8_MAX_PRIME);
+    expect(cloudPicks.indexOf(QWEN4_MAX)).toBeLessThan(cloudPicks.indexOf(QWEN3_8_MAX_PRIME));
   });
 });

@@ -34,6 +34,7 @@ import {
   QWEN3_8_FLASH_API,
   QWEN3_8_MAX,
   QWEN3_8_MAX_0902,
+  QWEN3_8_MAX_PRIME,
   QWEN3_8_OMNI_FLASH,
   QWEN3_14B,
   QWEN3_30B_A3B,
@@ -49,6 +50,7 @@ import {
   QWEN3_VL_8B,
   QWEN3_VL_32B,
   QWEN3_VL_235B,
+  QWEN4_MAX,
   QWEN_MAX,
   QWEN_PLUS,
   QWEN_TURBO,
@@ -58,10 +60,12 @@ import {
 export * from "./catalog";
 
 export const models: readonly QwenModel[] = Object.freeze([
+  QWEN4_MAX,
   QWEN3_8_27B,
   QWEN3_8_FLASH,
   QWEN3_8_MAX,
   QWEN3_8_MAX_0902,
+  QWEN3_8_MAX_PRIME,
   QWEN3_8_2_4T_A95B,
   QWEN3_8_FLASH_API,
   QWEN3_8_OMNI_FLASH,

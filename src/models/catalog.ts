@@ -3,6 +3,7 @@ export type QwenCapability = "chat" | "thinking" | "tools" | "vision" | "code" |
 export type QwenThinkingMode = "hybrid" | "always" | "none";
 
 export type QwenFamily =
+  | "qwen4"
   | "qwen3.8-flash"
   | "qwen3.8"
   | "qwen3.7"
@@ -44,6 +45,7 @@ export interface QwenModel {
 }
 
 export const FAMILY_RANK: Record<QwenFamily, number> = {
+  qwen4: 108,
   "qwen3.8-flash": 92,
   "qwen3.8": 100,
   "qwen3.7": 96,
@@ -63,6 +65,23 @@ export const FAMILY_RANK: Record<QwenFamily, number> = {
   "qwen2-math": 20,
   codeqwen: 18,
   "qwen1.5": 8,
+};
+
+export const QWEN4_MAX: QwenModel = {
+  id: "qwen4-max",
+  name: "Qwen4 Max",
+  family: "qwen4",
+  params: "2.4T-A71B",
+  paramCount: 2400,
+  contextWindow: 1000000,
+  maxOutput: 131072,
+  capabilities: ["chat", "thinking", "tools", "vision", "code"],
+  thinking: "hybrid",
+  cloudOnly: true,
+  dashscopeId: "qwen4-max",
+  openrouterId: "qwen/qwen4-max",
+  notes:
+    "Flagship of the Qwen4 generation. MoE with 2.4T total / 71B active parameters (+328B n-gram embeddings), 1M context, native vision and video understanding. Standard max output is 131072 tokens (higher in extended reasoning modes depending on provider configuration). Replaces the retired qwen4-max-preview alias.",
 };
 
 export const QWEN3_8_27B: QwenModel = {
@@ -132,6 +151,22 @@ export const QWEN3_8_MAX_0902: QwenModel = {
   openrouterId: "qwen/qwen3.8-max-0902",
   notes:
     "Pinned September 2026 snapshot of the Qwen3.8 Max flagship (dashscope id qwen3.8-max-0902); prefer dated ids over the floating qwen3.8-max alias.",
+};
+
+export const QWEN3_8_MAX_PRIME: QwenModel = {
+  id: "qwen3.8-max-prime",
+  name: "Qwen3.8 Max Prime",
+  family: "qwen3.8",
+  params: "2.4T-A95B",
+  paramCount: 2400,
+  contextWindow: 1000000,
+  maxOutput: 131072,
+  capabilities: ["chat", "thinking", "tools", "vision", "code"],
+  thinking: "hybrid",
+  cloudOnly: true,
+  openrouterId: "qwen/qwen3.8-max-prime",
+  notes:
+    "High-throughput enterprise serving tier of Qwen3.8 Max (~1.5x-2x faster output speed). Same 2.4T-A95B MoE backbone, 1M context, native vision-language, and reasoning. Routed via OpenRouter (qwen/qwen3.8-max-prime); no standalone DashScope wire id is configured.",
 };
 
 export const QWEN3_8_2_4T_A95B: QwenModel = {

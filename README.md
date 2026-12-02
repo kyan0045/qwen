@@ -204,7 +204,8 @@ A bare `--thinking-budget` or `--reasoning-effort` implies thinking on, so it is
 
 | Family | Sizes | Notes |
 |---|---|---|
-| `qwen3.8` | 27B, 2.4T-A95B, Max, Max-0902 | flagship generation; omni specialist |
+| `qwen4` | Max (2.4T-A71B, hosted) | flagship generation, 1M ctx, native vision/video |
+| `qwen3.8` | 27B, 2.4T-A95B, Max, Max-0902, Max Prime | flagship generation; omni specialist |
 | `qwen3.8-flash` | 125B-A6B | **Qwen4 architecture preview** (`qwen3.8-flash-next` open weights; `qwen3.8-flash` API, 1M ctx) |
 | `qwen3.7` | Max, Plus, Flash (hosted) | agent-first generation, 1M ctx; Max is text-only |
 | `qwen3.6` | 27B, 35B-A3B (+ hosted Plus/Flash/Max Preview) | agentic coding, thinking preservation |
@@ -217,7 +218,7 @@ A bare `--thinking-budget` or `--reasoning-effort` implies thinking on, so it is
 | `qwq` | 32B | always-on reasoner |
 | `qwen2.5*` | various | older generation (`legacy`, except hosted Turbo/Plus/Max which are `cloudOnly`) |
 
-Specs come from Qwen's published model cards and the Ollama library, checked in November 2026. Bare `max`/`plus`/`flash` IDs float to the latest checkpoint; prefer the dated IDs (such as `qwen3.8-max-0902`) when reproducibility matters. The catalog is data: corrections and new releases are welcome as PRs. Provider model IDs, availability, and limits can change upstream; live provider behavior is not covered by the automated suite.
+Specs come from Qwen's published model cards and the Ollama library, checked in December 2026. Bare `max`/`plus`/`flash` IDs float to the latest checkpoint; prefer the dated IDs (such as `qwen3.8-max-0902`) when reproducibility matters. The catalog is data: corrections and new releases are welcome as PRs. Provider model IDs, availability, and limits can change upstream; live provider behavior is not covered by the automated suite.
 
 ## API surface
 
