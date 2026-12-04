@@ -204,7 +204,7 @@ A bare `--thinking-budget` or `--reasoning-effort` implies thinking on, so it is
 
 | Family | Sizes | Notes |
 |---|---|---|
-| `qwen4` | Max (2.4T-A71B, hosted) | flagship generation, 1M ctx, native vision/video |
+| `qwen4` | 35B-A3B, Max (2.4T-A71B, hosted) | flagship generation, native 1M ctx, vision/video; 35B-A3B is open-weight (Apache 2.0) |
 | `qwen3.8` | 27B, 2.4T-A95B, Max, Max-0902, Max Prime | flagship generation; omni specialist |
 | `qwen3.8-flash` | 125B-A6B | **Qwen4 architecture preview** (`qwen3.8-flash-next` open weights; `qwen3.8-flash` API, 1M ctx) |
 | `qwen3.7` | Max, Plus, Flash (hosted) | agent-first generation, 1M ctx; Max is text-only |

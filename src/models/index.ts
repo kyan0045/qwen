@@ -50,6 +50,7 @@ import {
   QWEN3_VL_8B,
   QWEN3_VL_32B,
   QWEN3_VL_235B,
+  QWEN4_35B,
   QWEN4_MAX,
   QWEN_MAX,
   QWEN_PLUS,
@@ -61,6 +62,7 @@ export * from "./catalog";
 
 export const models: readonly QwenModel[] = Object.freeze([
   QWEN4_MAX,
+  QWEN4_35B,
   QWEN3_8_27B,
   QWEN3_8_FLASH,
   QWEN3_8_MAX,

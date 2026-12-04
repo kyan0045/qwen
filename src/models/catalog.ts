@@ -84,6 +84,24 @@ export const QWEN4_MAX: QwenModel = {
     "Flagship of the Qwen4 generation. MoE with 2.4T total / 71B active parameters (+328B n-gram embeddings), 1M context, native vision and video understanding. Standard max output is 131072 tokens (higher in extended reasoning modes depending on provider configuration). Replaces the retired qwen4-max-preview alias.",
 };
 
+export const QWEN4_35B: QwenModel = {
+  id: "qwen4-35b-a3b",
+  name: "Qwen4 35B-A3B",
+  family: "qwen4",
+  params: "35B-A3B",
+  paramCount: 35,
+  contextWindow: 1048576,
+  maxOutput: 131072,
+  capabilities: ["chat", "thinking", "tools", "vision", "code"],
+  thinking: "hybrid",
+  ollamaTag: "qwen4:35b-a3b",
+  dashscopeId: "qwen4-35b-a3b",
+  notes:
+    "First open-weight Qwen4 release (Apache 2.0). MoE with 35B total / ~3B active parameters (+20B per-layer n-gram embeddings and 2B MTP), native 1M context (1048576 tokens) via hybrid Gated DeltaNet + Qwen Sparse Attention, and native vision/video input. Up to 131072 standard output tokens (up to 256K with thinking enabled). Also available as the default `qwen4` tag in Ollama.",
+};
+
+export const QWEN4_35B_A3B: QwenModel = QWEN4_35B;
+
 export const QWEN3_8_27B: QwenModel = {
   id: "qwen3.8-27b",
   name: "Qwen3.8 27B",

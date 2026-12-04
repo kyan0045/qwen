@@ -6,6 +6,8 @@ import {
   QWEN3_8_MAX_PRIME,
   QWEN3_CODER_480B,
   QWEN3_EMBEDDING_8B,
+  QWEN4_35B,
+  QWEN4_35B_A3B,
   QWEN4_MAX,
   QWQ_32B,
   getModel,
@@ -263,5 +265,26 @@ describe("recommend", () => {
     expect(cloudPicks).toContain(QWEN4_MAX);
     expect(cloudPicks).toContain(QWEN3_8_MAX_PRIME);
     expect(cloudPicks.indexOf(QWEN4_MAX)).toBeLessThan(cloudPicks.indexOf(QWEN3_8_MAX_PRIME));
+  });
+
+  it("includes open-weight Qwen4 35B-A3B and prefers it for default and local chat", () => {
+    expect(QWEN4_35B_A3B).toBe(QWEN4_35B);
+    expect(models).toContain(QWEN4_35B);
+
+    expect(QWEN4_35B.family).toBe("qwen4");
+    expect(QWEN4_35B.params).toBe("35B-A3B");
+    expect(QWEN4_35B.paramCount).toBe(35);
+    expect(QWEN4_35B.contextWindow).toBe(1048576);
+    expect(QWEN4_35B.maxOutput).toBe(131072);
+    expect(QWEN4_35B.ollamaTag).toBe("qwen4:35b-a3b");
+    expect(QWEN4_35B.dashscopeId).toBe("qwen4-35b-a3b");
+    expect(QWEN4_35B.cloudOnly).toBeUndefined();
+
+    expect(resolveModel("qwen4-35b-a3b")).toBe(QWEN4_35B);
+    expect(resolveModel("qwen4:35b-a3b")).toBe(QWEN4_35B);
+    expect(resolveModel("qwen4")).toBe(QWEN4_35B);
+
+    expect(recommend()).toBe(QWEN4_35B);
+    expect(recommend({ local: true })).toBe(QWEN4_35B);
   });
 });
