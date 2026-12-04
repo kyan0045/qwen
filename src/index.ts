@@ -77,4 +77,4 @@ export type {
 
 export { modelRefId, modelRefOllama, modelRefOpenRouter } from "./types";
 
-export const VERSION = "0.3.1";
+export const VERSION = "0.4.0";

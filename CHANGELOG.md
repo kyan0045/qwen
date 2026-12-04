@@ -9,6 +9,13 @@ breaking changes.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
+### Added
+
+- `qwen4` model family (`FAMILY_RANK` 108) with `Qwen4 Max` (`QWEN4_MAX`, `qwen4-max`, cloud-only 2.4T-A71B MoE, 1M context, DashScope + OpenRouter) and open-weight `Qwen4 35B-A3B` (`QWEN4_35B` / `QWEN4_35B_A3B`, `qwen4-35b-a3b`, native 1M context, Ollama `qwen4:35b-a3b` + DashScope).
+- `Qwen3.8 Max Prime` (`QWEN3_8_MAX_PRIME`, `qwen3.8-max-prime`, high-throughput hosted tier via OpenRouter).
+
 ## [0.3.1] - 2026-11-27
 
 ### Fixed
