@@ -9,6 +9,12 @@ breaking changes.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-12
+
+### Added
+
+- OpenRouter ID mapping (`qwen/qwen4-35b-a3b`) for `Qwen4 35B-A3B` (`QWEN4_35B`).
+
 ## [0.4.0] - 2026-12-04
 
 ### Added
