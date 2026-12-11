@@ -96,6 +96,7 @@ export const QWEN4_35B: QwenModel = {
   thinking: "hybrid",
   ollamaTag: "qwen4:35b-a3b",
   dashscopeId: "qwen4-35b-a3b",
+  openrouterId: "qwen/qwen4-35b-a3b",
   notes:
     "First open-weight Qwen4 release (Apache 2.0). MoE with 35B total / ~3B active parameters (+20B per-layer n-gram embeddings and 2B MTP), native 1M context (1048576 tokens) via hybrid Gated DeltaNet + Qwen Sparse Attention, and native vision/video input. Up to 131072 standard output tokens (up to 256K with thinking enabled). Also available as the default `qwen4` tag in Ollama.",
 };

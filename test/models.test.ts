@@ -278,11 +278,13 @@ describe("recommend", () => {
     expect(QWEN4_35B.maxOutput).toBe(131072);
     expect(QWEN4_35B.ollamaTag).toBe("qwen4:35b-a3b");
     expect(QWEN4_35B.dashscopeId).toBe("qwen4-35b-a3b");
+    expect(QWEN4_35B.openrouterId).toBe("qwen/qwen4-35b-a3b");
     expect(QWEN4_35B.cloudOnly).toBeUndefined();
 
     expect(resolveModel("qwen4-35b-a3b")).toBe(QWEN4_35B);
     expect(resolveModel("qwen4:35b-a3b")).toBe(QWEN4_35B);
     expect(resolveModel("qwen4")).toBe(QWEN4_35B);
+    expect(resolveModel("qwen/qwen4-35b-a3b")).toBe(QWEN4_35B);
 
     expect(recommend()).toBe(QWEN4_35B);
     expect(recommend({ local: true })).toBe(QWEN4_35B);
